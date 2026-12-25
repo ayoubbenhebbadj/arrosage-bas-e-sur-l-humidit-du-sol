@@ -1,0 +1,101 @@
+{
+  "donnees": {
+    "total": 5760,
+    "train": 4032,
+    "validation": 864,
+    "test": 864,
+    "part_y1": 0.243,
+    "decoupage": "jours 0-27 / 28-33 / 34-39"
+  },
+  "baseline_regle_seuil": {
+    "precision": 0.9333,
+    "rappel": 0.7925,
+    "f1": 0.8571,
+    "exactitude": 0.9514,
+    "matrice_confusion": [
+      [
+        696,
+        9
+      ],
+      [
+        33,
+        126
+      ]
+    ]
+  },
+  "baseline_regression_logistique": {
+    "precision": 0.8556,
+    "rappel": 0.9686,
+    "f1": 0.9086,
+    "exactitude": 0.9641,
+    "matrice_confusion": [
+      [
+        679,
+        26
+      ],
+      [
+        5,
+        154
+      ]
+    ]
+  },
+  "fog_foret_100_arbres": {
+    "precision": 0.875,
+    "rappel": 0.9245,
+    "f1": 0.8991,
+    "exactitude": 0.9618,
+    "matrice_confusion": [
+      [
+        684,
+        21
+      ],
+      [
+        12,
+        147
+      ]
+    ],
+    "taille_ko": 239.4,
+    "noeuds": 11772,
+    "inference_pc_us": 3848.0
+  },
+  "edge_foret_elaguee": {
+    "precision": 0.8598,
+    "rappel": 0.8868,
+    "f1": 0.8731,
+    "exactitude": 0.9525,
+    "matrice_confusion": [
+      [
+        682,
+        23
+      ],
+      [
+        18,
+        141
+      ]
+    ],
+    "arbres": 5,
+    "profondeur": 3,
+    "noeuds": 71,
+    "taille_model_h_ko": 8.3,
+    "inference_pc_us": 491.4
+  },
+  "perte_f1_compression_points": 2.6,
+  "edge_sous_ensemble_rejoue": {
+    "precision": 0.7925,
+    "rappel": 0.875,
+    "f1": 0.8317,
+    "exactitude": 0.9433,
+    "matrice_confusion": [
+      [
+        241,
+        11
+      ],
+      [
+        6,
+        42
+      ]
+    ],
+    "n": 300
+  },
+  "version_modele": "v20261210-1229"
+}

@@ -1,0 +1,11 @@
+# Memes versions pour l'entrainement (PC/Colab) et le Fog/Cloud :
+# un modele joblib doit etre relu avec la MEME version de scikit-learn.
+scikit-learn==1.9.1
+joblib==1.6.0
+numpy
+pandas
+micromlgen==1.1.28
+paho-mqtt==2.2.0
+requests
+fastapi
+uvicorn

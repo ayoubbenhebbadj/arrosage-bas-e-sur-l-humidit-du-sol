@@ -1,0 +1,3875 @@
+
+iot_project Copy
+Docs
+
+32333435363738394041424344454647484950515253545556575859
+
+#include <Arduino.h>
+#include <WiFi.h>
+#include <PubSubClient.h>
+#include <DHT.h>
+#include <ArduinoJson.h>
+
+// ===== JALON 3 : modele IA embarque (TinyML) =====
+// model.h et test_data.h sont generes par ia/entrainer.py
+// (dans Wokwi : bouton "+" > New file, coller le contenu)
+
+Simulation
+10:05.218
+103%
+
+GND
+SIG
+VCC
+DHT22
+PWR LED VCC GND DO AO DO LED
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+====== AUTO-TEST MODELE EDGE (J3) ======
+N=300  TP=42 FP=11 FN=6 TN=241
+Exactitude=0.943 Precision=0.792 Rappel=0.875 F1=0.832
+Coherence ESP32 / PC : 300/300 predictions identiques
+Temps d'inference moyen : 34.6 us (indicatif, simulateur)
+Heap libre : 284964 octets
+========================================
+
+====================================
+       AIoT SMART IRRIGATION
+             EQUIPE 28
+====================================
+All three FreeRTOS tasks created successfully!
+FreeRTOS initialized!
+Three tasks created!
+System started successfully!
+
+========== EDGE PROCESSING ==========
+Sequence: 1
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 11 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Connecting to WiFi...
+WiFi connected!
+IP address: 10.10.0.2
+
+========== EDGE PROCESSING ==========
+Sequence: 2
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Connecting to MQTT...
+MQTT connected!
+MQTT command topic subscribed!
+
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":4464,"seq":2,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+Sensor data published!
+Valve state published!
+==================================
+New threshold: 30.00
+LAT seq=2 rtt_ms=589 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 3
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":7470,"seq":3,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=3 rtt_ms=688 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 4
+Soil humidity: 33.04 %
+Temperature: 38
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":10476,"seq":4,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+.00 C
+Air humidity: 15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=4 rtt_ms=597 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 5
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":13482,"seq":5,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=5 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 6
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":16488,"seq":6,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=6 rtt_ms=585 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 7
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":19494,"seq":7,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=7 rtt_ms=694 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 8
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":22500,"seq":8,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=8 rtt_ms=584 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 9
+Soil humidity: 33.04 %
+Temperature: 38
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":25506,"seq":9,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+.00 C
+Air humidity: 15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=9 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 10
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":28512,"seq":10,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=10 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 11
+Soil humidity: 33.04 %
+Temperature: 38
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":31518,"seq":11,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+.00 C
+Air humidity: 15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=11 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 12
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":34524,"seq":12,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=12 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 13
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":37530,"seq":13,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=13 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 14
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":40536,"seq":14,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=14 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 15
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":43542,"seq":15,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=15 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 16
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":46548,"seq":16,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=16 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 17
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":49554,"seq":17,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=17 rtt_ms=597 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 18
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":52560,"seq":18,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=18 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 19
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":55566,"seq":19,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=19 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 20
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":58572,"seq":20,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=20 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 21
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":61578,"seq":21,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=21 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 22
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":64584,"seq":22,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=22 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 23
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":67590,"seq":23,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=23 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 24
+Soil humidity: 33.04 %
+Temperature: 38
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":70596,"seq":24,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+.00 C
+Air humidity: 15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=24 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 25
+Soil humidity: 33.04 %
+Temperature: 38
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":73602,"seq":25,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+.00 C
+Air humidity: 15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=25 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 26
+Soil humidity: 33.04 %
+Temperature: 38
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":76608,"seq":26,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+.00 C
+Air humidity: 15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=26 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 27
+Soil humidity: 33.04 %
+Temperature: 38
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":79614,"seq":27,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+.00 C
+Air humidity: 15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=27 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 28
+Soil humidity: 33.04 %
+Temperature: 38
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":82620,"seq":28,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+.00 C
+Air humidity: 15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=28 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 29
+Soil humidity: 33.04 %
+Temperature: 38
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":85626,"seq":29,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+.00 C
+Air humidity: 15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=29 rtt_ms=486 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 30
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":88632,"seq":30,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=30 rtt_ms=705 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 31
+Soil humidity: 33.04 %
+Temperature: 38
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":91638,"seq":31,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+.00 C
+Air humidity: 15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=31 rtt_ms=598 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 32
+Soil humidity: 33.04 %
+Temperature: 38
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":94644,"seq":32,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+.00 C
+Air humidity: 15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=32 rtt_ms=598 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 33
+Soil humidity: 33.04 %
+Temperature: 38
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":97650,"seq":33,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+.00 C
+Air humidity: 15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=33 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 34
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":100656,"seq":34,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=34 rtt_ms=587 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 35
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":103662,"seq":35,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=35 rtt_ms=925 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 36
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":106668,"seq":36,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=36 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 37
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":109674,"seq":37,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=37 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 38
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":112680,"seq":38,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=38 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 39
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":115686,"seq":39,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=39 rtt_ms=486 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 40
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":118692,"seq":40,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=40 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 41
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":121698,"seq":41,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=41 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 42
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":124704,"seq":42,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=42 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 43
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":127710,"seq":43,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=43 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 44
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":130716,"seq":44,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=44 rtt_ms=705 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 45
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":133722,"seq":45,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=45 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 46
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":136728,"seq":46,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=46 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 47
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":139734,"seq":47,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=47 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 48
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":142740,"seq":48,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=48 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 49
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":145746,"seq":49,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=49 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 50
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":148752,"seq":50,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=50 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 51
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":151758,"seq":51,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=51 rtt_ms=587 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 52
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":154764,"seq":52,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=52 rtt_ms=705 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 53
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":157770,"seq":53,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=53 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 54
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":160776,"seq":54,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=54 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 55
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":163782,"seq":55,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=55 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 56
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":166788,"seq":56,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=56 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 57
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":169794,"seq":57,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=57 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 58
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":172800,"seq":58,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=58 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 59
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":175806,"seq":59,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=59 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 60
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":178812,"seq":60,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=60 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 61
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":181818,"seq":61,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=61 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 62
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":184824,"seq":62,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=62 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 63
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":187830,"seq":63,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=63 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 64
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":190836,"seq":64,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=64 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 65
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":193842,"seq":65,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=65 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 66
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":196848,"seq":66,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=66 rtt_ms=706 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 67
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":199854,"seq":67,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=67 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 68
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":202860,"seq":68,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=68 rtt_ms=597 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 69
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":205866,"seq":69,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=69 rtt_ms=708 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 70
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":208872,"seq":70,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=70 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 71
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":211878,"seq":71,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=71 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 72
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":214884,"seq":72,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=72 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 73
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":217890,"seq":73,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=73 rtt_ms=367 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 74
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":220896,"seq":74,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=74 rtt_ms=378 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 75
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":223902,"seq":75,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=75 rtt_ms=376 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 76
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":226908,"seq":76,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=76 rtt_ms=266 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 77
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":229914,"seq":77,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=77 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 78
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":232920,"seq":78,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=78 rtt_ms=705 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 79
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":235926,"seq":79,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=79 rtt_ms=367 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 80
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":238932,"seq":80,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=80 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 81
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":241938,"seq":81,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=81 rtt_ms=476 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 82
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":244944,"seq":82,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=82 rtt_ms=486 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 83
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":247950,"seq":83,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=83 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 84
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":250956,"seq":84,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=84 rtt_ms=585 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 85
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":253962,"seq":85,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=85 rtt_ms=477 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 86
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":256968,"seq":86,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=86 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 87
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":259974,"seq":87,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=87 rtt_ms=475 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 88
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":262980,"seq":88,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=88 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 89
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":265986,"seq":89,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=89 rtt_ms=486 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 90
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":268992,"seq":90,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=90 rtt_ms=377 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 91
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":271998,"seq":91,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=91 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 92
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":275004,"seq":92,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=92 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 93
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":278010,"seq":93,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=93 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 94
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":281016,"seq":94,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=94 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 95
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":284022,"seq":95,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=95 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 96
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":287028,"seq":96,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=96 rtt_ms=365 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 97
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":290034,"seq":97,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=97 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 98
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":293040,"seq":98,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=98 rtt_ms=257 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 99
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":296046,"seq":99,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=99 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 100
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":299052,"seq":100,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=100 rtt_ms=487 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 101
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":302058,"seq":101,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=101 rtt_ms=365 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 102
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":305064,"seq":102,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=102 rtt_ms=370 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 103
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":308070,"seq":103,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=103 rtt_ms=256 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 104
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":311076,"seq":104,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=104 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 105
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":314082,"seq":105,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=105 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 106
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":317088,"seq":106,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=106 rtt_ms=367 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 107
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":320094,"seq":107,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=107 rtt_ms=255 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 108
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":323100,"seq":108,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=108 rtt_ms=376 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 109
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":326106,"seq":109,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=109 rtt_ms=378 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 110
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":329112,"seq":110,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=110 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 111
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":332118,"seq":111,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=111 rtt_ms=256 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 112
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":335124,"seq":112,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=112 rtt_ms=365 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 113
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":338130,"seq":113,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=113 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 114
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":341136,"seq":114,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=114 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 115
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":344142,"seq":115,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=115 rtt_ms=366 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 116
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":347148,"seq":116,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=116 rtt_ms=365 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 117
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":350154,"seq":117,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=117 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 118
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":353160,"seq":118,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=118 rtt_ms=265 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 119
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":356166,"seq":119,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=119 rtt_ms=268 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 120
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":359172,"seq":120,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=120 rtt_ms=365 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 121
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":362178,"seq":121,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=121 rtt_ms=376 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 122
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":365184,"seq":122,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=122 rtt_ms=377 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 123
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":368190,"seq":123,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=123 rtt_ms=265 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 124
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":371196,"seq":124,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=124 rtt_ms=256 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 125
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":374202,"seq":125,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=125 rtt_ms=367 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 126
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":377208,"seq":126,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=126 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 127
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":380214,"seq":127,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=127 rtt_ms=375 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 128
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":383220,"seq":128,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=128 rtt_ms=258 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 129
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":386226,"seq":129,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=129 rtt_ms=365 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 130
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":389232,"seq":130,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=130 rtt_ms=597 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 131
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":392238,"seq":131,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=131 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 132
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":395244,"seq":132,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=132 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 133
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":398250,"seq":133,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=133 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 134
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":401256,"seq":134,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=134 rtt_ms=585 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 135
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":404262,"seq":135,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=135 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 136
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":407268,"seq":136,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=136 rtt_ms=597 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 137
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":410274,"seq":137,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=137 rtt_ms=486 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 138
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":413280,"seq":138,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=138 rtt_ms=597 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 139
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":416286,"seq":139,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=139 rtt_ms=477 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 140
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":419292,"seq":140,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=140 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 141
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":422298,"seq":141,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=141 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 142
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":425304,"seq":142,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=142 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 143
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":428310,"seq":143,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=143 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 144
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":431316,"seq":144,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=144 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 145
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":434322,"seq":145,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=145 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 146
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":437328,"seq":146,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=146 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 147
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":440334,"seq":147,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=147 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 148
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":443340,"seq":148,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=148 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 149
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":446346,"seq":149,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=149 rtt_ms=487 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 150
+Soil humidity: 33.04 %
+Temperature: 38.00
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":449352,"seq":150,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+ C
+Air humidity: 15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=150 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 151
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":452358,"seq":151,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=151 rtt_ms=695 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 152
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":455364,"seq":152,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=152 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 153
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":458370,"seq":153,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=153 rtt_ms=479 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 154
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":461376,"seq":154,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=154 rtt_ms=486 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 155
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":464382,"seq":155,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=155 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 156
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":467388,"seq":156,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=156 rtt_ms=588 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 157
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":470394,"seq":157,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=157 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 158
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":473400,"seq":158,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=158 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 159
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":476406,"seq":159,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=159 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 160
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":479412,"seq":160,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=160 rtt_ms=475 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 161
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":482418,"seq":161,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=161 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 162
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":485424,"seq":162,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=162 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 163
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":488430,"seq":163,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=163 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 164
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":491436,"seq":164,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=164 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 165
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":494442,"seq":165,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=165 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 166
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":497448,"seq":166,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=166 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 167
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":500454,"seq":167,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=167 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 168
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":503460,"seq":168,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=168 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 169
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":506466,"seq":169,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=169 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 170
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":509472,"seq":170,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=170 rtt_ms=597 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 171
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":512478,"seq":171,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=171 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 172
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":515484,"seq":172,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=172 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 173
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":518490,"seq":173,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=173 rtt_ms=588 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 174
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":521496,"seq":174,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=174 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 175
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":524502,"seq":175,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=175 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 176
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":527508,"seq":176,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=176 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 177
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":530514,"seq":177,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=177 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 178
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":533520,"seq":178,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=178 rtt_ms=597 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 179
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":536526,"seq":179,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=179 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 180
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":539532,"seq":180,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=180 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 181
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":542538,"seq":181,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=181 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 182
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":545544,"seq":182,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=182 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 183
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":548550,"seq":183,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=183 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 184
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":551556,"seq":184,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=184 rtt_ms=478 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 185
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":554562,"seq":185,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=185 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 186
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":557568,"seq":186,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=186 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 187
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":560574,"seq":187,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=187 rtt_ms=479 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 188
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":563580,"seq":188,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=188 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 189
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":566586,"seq":189,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=189 rtt_ms=596 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 190
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":569592,"seq":190,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=190 rtt_ms=705 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 191
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":572598,"seq":191,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":42}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 42 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=191 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 192
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":575604,"seq":192,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=192 rtt_ms=1145 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 193
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":578610,"seq":193,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=193 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 194
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":581616,"seq":194,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=194 rtt_ms=485 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 195
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":584622,"seq":195,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=195 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 196
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":587628,"seq":196,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=196 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 197
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":590634,"seq":197,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=197 rtt_ms=265 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 198
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":593640,"seq":198,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=198 rtt_ms=595 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 199
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":596646,"seq":199,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=199 rtt_ms=475 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 200
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":599652,"seq":200,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=200 rtt_ms=487 fog_y=1
+
+========== EDGE PROCESSING ==========
+Sequence: 201
+Soil humidity: 33.04 %
+Temperature: 38.00 C
+Air humidity: 
+========== MQTT MESSAGE ==========
+{"node":"edge28","ts":602658,"seq":201,"sol":33.04029,"ta":38,"ha":15,"light_pct":65.44566,"vanne":1,"per_ms":3000,"mode":"proche_seuil","dht_ok":true,"ia":1,"inf_us":43}
+15.00 %
+Light: 65.45 %
+Mode: proche_seuil
+IA (besoin arrosage): 1  | inference: 43 us
+Valve: ON
+Sampling period: 3000 ms
+=====================================
+Sensor data published!
+Valve state published!
+==================================
+LAT seq=201 rtt_ms=477 fog_y=1
+
+
+
+

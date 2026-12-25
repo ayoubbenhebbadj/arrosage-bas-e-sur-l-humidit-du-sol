@@ -1,0 +1,100 @@
+f9VSCPleT8NvjhoTfH/I2QJ4UTc+WeScvRcbcnhpKF0FPY+DwYo+0nWUWaL6itCzPojAKTw==
+PS C:\Users\ELITE COMPUTER\Downloads\IOT\jalon3> docker compose up -d --build
+[+] Building 50.0s (14/14) FINISHED
+ => [internal] load local bake definitions                                                                         0.0s
+ => => reading from stdin 1.07kB                                                                                   0.0s
+ => [fog internal] load build definition from Dockerfile                                                           0.1s
+ => => transferring dockerfile: 233B                                                                               0.0s
+ => [cloud internal] load metadata for docker.io/library/python:3.12-slim                                          1.7s
+ => [auth] library/python:pull token for registry-1.docker.io                                                      0.0s
+ => [cloud internal] load .dockerignore                                                                            0.0s
+ => => transferring context: 2B                                                                                    0.0s
+ => [cloud 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c  3.7s
+ => => resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba  0.0s
+ => => sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B                         0.2s
+ => => sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB                   1.1s
+ => => sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB                     0.9s
+ => => sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB                   2.2s
+ => => extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861                          0.8s
+ => => extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6                          0.1s
+ => => extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712                          0.4s
+ => => extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233                          0.0s
+ => [cloud internal] load build context                                                                            0.1s
+ => => transferring context: 291B                                                                                  0.0s
+ => [fog 2/4] WORKDIR /app                                                                                         0.2s
+ => [cloud 3/4] COPY requirements.txt .                                                                            0.0s
+ => [fog 4/4] RUN pip install --no-cache-dir -r requirements.txt                                                  28.7s
+ => [cloud] exporting to image                                                                                    15.2s
+ => => exporting layers                                                                                           11.7s
+ => => exporting manifest sha256:95a9821047987eb1077e596bc45957eb2437288ae964131771468ac01a2ff330                  0.0s
+ => => exporting config sha256:a4e72a707c8a182718e22b4c656f30819df22f3d915bceb4279c069b6ee5eaa0                    0.0s
+ => => exporting attestation manifest sha256:42d9c6d84627bb2c10559305ff4baac41edaf22cfe81cf18d763ee51de98e774      0.0s
+ => => exporting manifest list sha256:19f894f6f375345ef94716574f2c50cdd326b11069c52b364b6d5bfe32f36206             0.0s
+ => => naming to docker.io/equipe28/python:j3                                                                      0.0s
+ => => unpacking to docker.io/equipe28/python:j3                                                                   3.3s
+ => [fog] exporting to image                                                                                      15.2s
+ => => exporting layers                                                                                           11.6s
+ => => exporting manifest sha256:904c8cad764765aa7adcac1744f72579883bdbdc201c4e1ca63d091b04dab4cf                  0.0s
+ => => exporting config sha256:fd350d77080ff63e5062e1405fd91fd1d327ea7f2ba1abe6443128a612db64b0                    0.0s
+ => => exporting attestation manifest sha256:24029182cf197d3631b68a922bac7acf7331878ac68fc565fb9401955f819c56      0.0s
+ => => exporting manifest list sha256:1ca335c2ea2ab80037e8df9274c1725ed70f995e20d9a436d6a4832b07571fa0             0.0s
+ => => naming to docker.io/equipe28/python:j3                                                                      0.0s
+ => => unpacking to docker.io/equipe28/python:j3                                                                   3.4s
+ => [fog] resolving provenance for metadata file                                                                   0.0s
+ => [cloud] resolving provenance for metadata file                                                                 0.0s
+[+] up 6/6
+ ✔ Image equipe28/python:j3               Built                                                                    50.4s
+ ✔ Network jalon3_default       Created                                                                   0.0s
+ ✔ Volume jalon3_mosquitto_data Created                                                                   0.0s
+ ✔ Container e28-mosquitto                Started                                                                   2.0s
+ ✔ Container e28-cloud                    Started                                                                   1.8s
+ ✔ Container e28-fog                      Started                                                                   1.2s
+PS C:\Users\ELITE COMPUTER\Downloads\IOT\jalon3> ✔ Container e28-mosquitto Started                                                                                  0.2s
+PS C:\Users\ELITE COMPUTER\Downloads\IOT\jalon3> Start-Sleep 10
+PS C:\Users\ELITE COMPUTER\Downloads\IOT\jalon3> docker compose ps
+NAME            IMAGE                 COMMAND                  SERVICE     CREATED          STATUS          PORTS
+e28-cloud       equipe28/python:j3    "uvicorn app:app --h…"   cloud       10 minutes ago   Up 9 minutes    0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+e28-fog         equipe28/python:j3    "python -u service.py"   fog         10 minutes ago   Up 9 minutes
+e28-mosquitto   eclipse-mosquitto:2   "/docker-entrypoint.…"   mosquitto   10 minutes ago   Up 10 seconds   0.0.0.0:1883->1883/tcp, [::]:1883->1883/tcp
+PS C:\Users\ELITE COMPUTER\Downloads\IOT\jalon3> docker compose logs --tail 20 mosquitto fog
+e28-mosquitto  | 1797245239: Restored 0 base messages
+e28-mosquitto  | 1797245239: Restored 0 retained messages
+e28-mosquitto  | 1797245239: Restored 0 clients
+e28-mosquitto  | 1797245239: Restored 0 subscriptions
+e28-mosquitto  | 1797245239: Restored 0 client messages
+e28-mosquitto  | 1797245239: mosquitto version 2.1.4 starting
+e28-mosquitto  | 1797245239: Config loaded from /mosquitto/config/mosquitto.conf.
+e28-mosquitto  | 1797245239: Bridge support available.
+e28-mosquitto  | 1797245239: Persistence support available.
+e28-mosquitto  | 1797245239: TLS support available.
+e28-mosquitto  | 1797245239: TLS-PSK support available.
+e28-mosquitto  | 1797245239: Websockets support available.
+e28-mosquitto  | 1797245239: Plugin builtin-security has registered to receive 'basic-auth' events.
+e28-mosquitto  | 1797245239: Plugin builtin-security has registered to receive 'acl-check' events.
+e28-mosquitto  | 1797245239: Opening ipv4 listen socket on port 1883.
+e28-mosquitto  | 1797245239: Opening ipv6 listen socket on port 1883.
+e28-mosquitto  | 1797245239: Connecting bridge pont_wokwi (broker.emqx.io:1883)
+e28-mosquitto  | 1797245239: mosquitto version 2.1.4 running
+e28-mosquitto  | 1797245246: New connection from 172.18.0.4:40807 on port 1883.
+e28-mosquitto  | 1797245246: New client connected from 172.18.0.4:40807 as equipe28-fog (p4, c1, k30, u'fog28').
+e28-fog        | 2026-12-14 10:45:31,622 [FOG] Broker indisponible ([Errno -2] Name or service not known), nouvel essai dans 3 s
+e28-fog        | 2026-12-14 10:45:38,591 [FOG] Broker indisponible ([Errno -2] Name or service not known), nouvel essai dans 3 s
+e28-fog        | 2026-12-14 10:45:45,553 [FOG] Broker indisponible ([Errno -2] Name or service not known), nouvel essai dans 3 s
+e28-fog        | 2026-12-14 10:45:52,522 [FOG] Broker indisponible ([Errno -2] Name or service not known), nouvel essai dans 3 s
+e28-fog        | 2026-12-14 10:45:59,526 [FOG] Broker indisponible ([Errno -5] No address associated with hostname), nouvel essai dans 3 s
+e28-fog        | 2026-12-14 10:46:06,501 [FOG] Broker indisponible ([Errno -2] Name or service not known), nouvel essai dans 3 s
+e28-fog        | 2026-12-14 10:46:13,506 [FOG] Broker indisponible ([Errno -5] No address associated with hostname), nouvel essai dans 3 s
+e28-fog        | 2026-12-14 10:46:20,496 [FOG] Broker indisponible ([Errno -2] Name or service not known), nouvel essai dans 3 s
+e28-fog        | 2026-12-14 10:46:27,479 [FOG] Broker indisponible ([Errno -2] Name or service not known), nouvel essai dans 3 s
+e28-fog        | 2026-12-14 10:46:34,438 [FOG] Broker indisponible ([Errno -2] Name or service not known), nouvel essai dans 3 s
+e28-fog        | 2026-12-14 10:46:41,429 [FOG] Broker indisponible ([Errno -2] Name or service not known), nouvel essai dans 3 s
+e28-fog        | 2026-12-14 10:46:48,390 [FOG] Broker indisponible ([Errno -2] Name or service not known), nouvel essai dans 3 s
+e28-fog        | 2026-12-14 10:46:55,381 [FOG] Broker indisponible ([Errno -2] Name or service not known), nouvel essai dans 3 s
+e28-fog        | 2026-12-14 10:47:02,346 [FOG] Broker indisponible ([Errno -2] Name or service not known), nouvel essai dans 3 s
+e28-fog        | 2026-12-14 10:47:09,299 [FOG] Broker indisponible ([Errno -2] Name or service not known), nouvel essai dans 3 s
+e28-fog        | 2026-12-14 10:47:16,252 [FOG] Broker indisponible ([Errno -2] Name or service not known), nouvel essai dans 3 s
+e28-fog        | 2026-12-14 10:47:23,214 [FOG] Broker indisponible ([Errno -2] Name or service not known), nouvel essai dans 3 s
+e28-fog        | 2026-12-14 10:47:26,283 [FOG] Connecte au broker mosquitto:1883
+e28-fog        | 2026-12-14 10:47:26,319 [FOG] Nouveau seuil 35.0 publie (retained) vers l'ESP32
+e28-fog        | 2026-12-14 10:47:26,412 [FOG] Modele v20261210-1229 telecharge depuis le Cloud et recharge
+PS C:\Users\ELITE COMPUTER\Downloads\IOT\jalon3>

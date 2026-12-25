@@ -1,0 +1,21 @@
+# ============================================================
+# Liste de controle d'acces (ACL) - Equipe 28
+# Principe du moindre privilege : chaque compte n'a que ce dont il a besoin.
+# ============================================================
+
+# Noeud Edge (ESP32 ou emulateur Python) : publie ses mesures,
+# lit seulement ses commandes et les reponses du Fog.
+user edge28
+topic write m2i2a/equipe28/edge/capteurs
+topic write m2i2a/equipe28/edge/etat
+topic write m2i2a/equipe28/edge/statut
+topic read  m2i2a/equipe28/edge/commande/#
+topic read  m2i2a/equipe28/fog/resultats
+
+# Service Fog : lit tout le projet, publie les resultats et les commandes.
+user fog28
+topic readwrite m2i2a/equipe28/#
+
+# Tableau de bord (Node-RED / Grafana) : lecture seule.
+user dash28
+topic read m2i2a/equipe28/#

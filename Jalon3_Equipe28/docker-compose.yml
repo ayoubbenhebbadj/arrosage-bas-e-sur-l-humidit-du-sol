@@ -1,0 +1,45 @@
+# ============================================================
+# Jalon 3 - Equipe 28 : Fog (broker + inference) et Cloud (API)
+# Lancement : docker compose up -d --build
+# Les secrets viennent du fichier .env (copie de .env.exemple, jamais dans le ZIP)
+# ============================================================
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: e28-mosquitto
+    ports: ["1883:1883"]
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - mosquitto_data:/mosquitto/data
+    restart: unless-stopped
+
+  cloud:
+    build: .
+    image: equipe28/python:j3
+    container_name: e28-cloud
+    working_dir: /app/cloud
+    command: uvicorn app:app --host 0.0.0.0 --port 8000
+    environment:
+      API_KEY: ${API_KEY}
+    volumes: ["./cloud:/app/cloud"]
+    ports: ["8000:8000"]
+    restart: unless-stopped
+
+  fog:
+    build: .                     # meme image que le Cloud (cache Docker : pas de 2e telechargement)
+    image: equipe28/python:j3
+    container_name: e28-fog
+    working_dir: /app/fog
+    command: python -u service.py
+    environment:
+      MQTT_HOST: mosquitto
+      MQTT_USER: fog28
+      MQTT_PASSWORD: ${MQTT_PASSWORD_FOG}
+      CLOUD_URL: http://cloud:8000
+      API_KEY: ${API_KEY}
+    volumes: ["./fog:/app/fog"]
+    depends_on: [mosquitto, cloud]
+    restart: unless-stopped
+
+volumes:
+  mosquitto_data:

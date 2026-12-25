@@ -1,0 +1,53 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. Tous droits réservés.
+
+PS C:\Users\ELITE COMPUTER> docker exec -it e28-mosquitto mosquitto_sub -v -u dash28 -P TON_MDP_DASH -t "m2i2a/equipe28/#"
+Connection error: Connection Refused: not authorised
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug e28-mosquitto
+    Learn more at https://docs.docker.com/go/debug-cli/
+PS C:\Users\ELITE COMPUTER> cd "$HOME\Downloads\IOT\jalon3"
+PS C:\Users\ELITE COMPUTER\Downloads\IOT\jalon3> $mdp = (Select-String -Path .env -Pattern '^MQTT_PASSWORD_DASH=(.*)').Matches[0].Groups[1].Value
+PS C:\Users\ELITE COMPUTER\Downloads\IOT\jalon3> docker exec -it e28-mosquitto mosquitto_sub -v -u dash28 -P $mdp -t "m2i2a/equipe28/#"
+m2i2a/equipe28/edge/commande/seuil {"seuil": 35.0}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246082777, "seq": 1, "sol": 56.45, "ta": 25.2, "ha": 35.0, "light_pct": 0.0, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 1, "y": 0, "proba": 0.0, "lat_fog_ms": 89.84}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246083280, "seq": 2, "sol": 57.06, "ta": 25.1, "ha": 35.9, "light_pct": 0.0, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 2, "y": 0, "proba": 0.0, "lat_fog_ms": 16.88}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246083787, "seq": 3, "sol": 57.75, "ta": 24.9, "ha": 34.6, "light_pct": 0.0, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 3, "y": 0, "proba": 0.0, "lat_fog_ms": 8.92}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246084292, "seq": 4, "sol": 54.32, "ta": 24.1, "ha": 35.5, "light_pct": 0.0, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 4, "y": 0, "proba": 0.0, "lat_fog_ms": 12.55}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246084799, "seq": 5, "sol": 55.63, "ta": 24.9, "ha": 36.2, "light_pct": 6.4, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 5, "y": 0, "proba": 0.0, "lat_fog_ms": 7.99}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246085306, "seq": 6, "sol": 57.7, "ta": 25.7, "ha": 41.3, "light_pct": 0.9, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 6, "y": 0, "proba": 0.0, "lat_fog_ms": 17.77}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246085813, "seq": 7, "sol": 56.84, "ta": 24.1, "ha": 32.0, "light_pct": 8.0, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 7, "y": 0, "proba": 0.0, "lat_fog_ms": 10.73}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246086319, "seq": 8, "sol": 60.65, "ta": 25.4, "ha": 35.2, "light_pct": 1.7, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 8, "y": 0, "proba": 0.0, "lat_fog_ms": 6.63}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246086821, "seq": 9, "sol": 53.41, "ta": 24.9, "ha": 34.5, "light_pct": 6.0, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 9, "y": 0, "proba": 0.0, "lat_fog_ms": 7.48}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246087325, "seq": 10, "sol": 54.91, "ta": 25.4, "ha": 36.8, "light_pct": 3.2, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 10, "y": 0, "proba": 0.0, "lat_fog_ms": 12.32}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246087834, "seq": 11, "sol": 55.69, "ta": 24.9, "ha": 31.0, "light_pct": 3.8, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 11, "y": 0, "proba": 0.0, "lat_fog_ms": 11.06}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246088337, "seq": 12, "sol": 58.03, "ta": 25.0, "ha": 35.8, "light_pct": 0.0, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 12, "y": 0, "proba": 0.0, "lat_fog_ms": 16.99}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246088844, "seq": 13, "sol": 55.88, "ta": 25.6, "ha": 34.4, "light_pct": 0.2, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 13, "y": 0, "proba": 0.0, "lat_fog_ms": 6.9}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246089347, "seq": 14, "sol": 57.78, "ta": 25.5, "ha": 34.1, "light_pct": 7.4, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 14, "y": 0, "proba": 0.0, "lat_fog_ms": 10.9}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246089854, "seq": 15, "sol": 58.71, "ta": 25.7, "ha": 36.5, "light_pct": 2.1, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 15, "y": 0, "proba": 0.0, "lat_fog_ms": 15.41}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246090360, "seq": 16, "sol": 57.3, "ta": 24.6, "ha": 37.5, "light_pct": 0.0, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 16, "y": 0, "proba": 0.0, "lat_fog_ms": 18.71}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246090866, "seq": 17, "sol": 56.21, "ta": 25.1, "ha": 36.3, "light_pct": 5.3, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 17, "y": 0, "proba": 0.0, "lat_fog_ms": 8.04}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246091368, "seq": 18, "sol": 56.65, "ta": 25.1, "ha": 36.7, "light_pct": 1.1, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 18, "y": 0, "proba": 0.0, "lat_fog_ms": 14.48}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246091874, "seq": 19, "sol": 53.3, "ta": 24.3, "ha": 34.3, "light_pct": 6.0, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 19, "y": 0, "proba": 0.0, "lat_fog_ms": 17.66}
+m2i2a/equipe28/edge/capteurs {"node": "edge28-emu", "ts": 246092380, "seq": 20, "sol": 55.29, "ta": 25.5, "ha": 37.9, "light_pct": 0.0, "vanne": 0, "per_ms": 2000, "mode": "emule", "dht_ok": true}
+m2i2a/equipe28/fog/resultats {"seq": 20, "y": 0, "proba": 0.0, "lat_fog_ms": 10.96}
